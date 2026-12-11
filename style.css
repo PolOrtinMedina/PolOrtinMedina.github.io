@@ -1,0 +1,192 @@
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #16233a;
+  --muted: #55627a;
+  --accent: #3f6598;
+  --accent-ink: #ffffff;
+  --line: #cbd3df;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1623;
+    --surface: #161f31;
+    --ink: #e6ebf3;
+    --muted: #9aa7bd;
+    --accent: #8db0e3;
+    --accent-ink: #0f1623;
+    --line: #2a3650;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", "Segoe UI", system-ui, Arial, sans-serif;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  max-width: 68rem;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* Barra lateral */
+.side {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.side a { color: inherit; }
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .15);
+}
+
+.side h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: .6rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li + li { margin-top: .35rem; }
+.side .plain a { overflow-wrap: anywhere; }
+
+.pairs { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0; }
+.pairs dt { font-weight: 600; }
+.pairs dd { margin: 0; }
+
+.pdf {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: .6rem 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pdf:hover { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+
+/* Contenido principal */
+.main {
+  padding: 3rem clamp(1.5rem, 5vw, 3.5rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.main h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.main p { margin: 0; max-width: 40rem; }
+
+h3 { font-size: 1.15rem; font-weight: 700; }
+
+.where { color: var(--ink); }
+.when { color: var(--muted); font-size: .95rem; }
+
+/* Cronología: sí es una secuencia real, por eso lleva línea y puntos */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--line);
+}
+
+.timeline > li {
+  position: relative;
+  padding-bottom: 1.75rem;
+}
+.timeline > li:last-child { padding-bottom: 0; }
+
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 7px);
+  top: .35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+}
+
+.timeline ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+
+.entry + .entry { margin-top: 1.25rem; }
+
+.skills { margin: 0; display: grid; gap: .15rem; }
+.skills dt { font-weight: 600; margin-top: .9rem; }
+.skills dt:first-child { margin-top: 0; }
+.skills dd { margin: 0; color: var(--muted); }
+
+/* Móvil */
+@media (max-width: 52rem) {
+  .page { grid-template-columns: 1fr; }
+  .side { padding: 2rem 1.5rem; }
+  .photo { max-width: 12rem; }
+  .pdf { margin-top: 0; }
+}
+
+/* Impresión / guardar como PDF desde el navegador */
+@media print {
+  :root { --bg: #fff; --ink: #000; --muted: #333; --accent: #3f6598; --accent-ink: #fff; }
+  body { font-size: 11pt; }
+  .page { display: block; max-width: none; }
+  .side { padding: 1rem; margin-bottom: 1rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .photo { max-width: 6rem; }
+  .pdf { display: none; }
+  .main { padding: 0 1rem; gap: 1.5rem; }
+  .timeline > li { break-inside: avoid; }
+}
